@@ -5,7 +5,7 @@
 const CONFIG = {
   // ── GOOGLE APPS SCRIPT ──────────────────────────────────
   // Dopo aver pubblicato il GAS, incolla qui l'URL della Web App
-  GAS_ENDPOINT: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+  GAS_ENDPOINT: 'https://script.google.com/macros/s/AKfycbxZP2YmqS_2zknDciFiTWOZizjHKvF7tKBONsaZ98eLmIk2er5fPu-99ivdHKaGoTEgPg/exec',
 
   // ── ADMIN WHITELIST ──────────────────────────────────────
   // Solo questi utenti vedono i pulsanti di modifica
@@ -22,7 +22,7 @@ const CONFIG = {
 
   // ── DATI MOCK (usati finché GAS non è configurato) ───────
   // Imposta false dopo aver incollato il GAS_ENDPOINT reale
-  USE_MOCK_DATA: true,
+  USE_MOCK_DATA: false,
 
   // ── SOCIAL ───────────────────────────────────────────────
   SOCIAL: {
