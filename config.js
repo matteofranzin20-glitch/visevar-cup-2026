@@ -1,0 +1,38 @@
+// ============================================================
+//  VISEVAR CUP 2026 — Configurazione Centrale
+// ============================================================
+
+const CONFIG = {
+  // ── GOOGLE APPS SCRIPT ──────────────────────────────────
+  // Dopo aver pubblicato il GAS, incolla qui l'URL della Web App
+  GAS_ENDPOINT: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+
+  // ── ADMIN WHITELIST ──────────────────────────────────────
+  // Solo questi utenti vedono i pulsanti di modifica
+  ADMIN_EMAILS: [
+    'matteofranzin2.0@gmail.com',
+  ],
+  ADMIN_PASSWORD: 'Matteo2009',
+
+  // ── TORNEO ───────────────────────────────────────────────
+  TOURNAMENT_NAME: 'Visevar Cup',
+  TOURNAMENT_EDITION: '2026',
+  // Data e ora di inizio torneo (kick-off ufficiale)
+  TOURNAMENT_START: new Date('2026-06-22T10:00:00'),
+
+  // ── DATI MOCK (usati finché GAS non è configurato) ───────
+  // Imposta false dopo aver incollato il GAS_ENDPOINT reale
+  USE_MOCK_DATA: true,
+
+  // ── SOCIAL ───────────────────────────────────────────────
+  SOCIAL: {
+    instagram: '#',
+    facebook:  '#',
+    whatsapp:  '#',
+  },
+};
+
+// Google Client ID (da Google Cloud Console → Credenziali → OAuth 2.0)
+// Necessario solo per il login admin — lascia vuoto se non hai ancora il Client ID
+// Istruzioni: https://console.cloud.google.com/apis/credentials
+const GOOGLE_CLIENT_ID = '';

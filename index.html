@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visevar Cup 2026 | Torneo Calcio</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Alert Banner (Hidden by default, controlled by GAS Settings) -->
+  <div id="alert-banner"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="brand">
+      <i class="fas fa-trophy text-gold"></i>
+      VISEVAR CUP
+    </div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#matches">Calendario</a>
+      <a href="#standings">Classifica</a>
+    </div>
+    
+    <!-- Admin Auth Section -->
+    <div id="admin-auth-container">
+      <!-- Admin Badge (Hidden until verified) -->
+      <div id="admin-badge" class="admin-badge" style="display: none;">
+        <i class="fas fa-crown"></i> Admin
+      </div>
+      <!-- Simulated Login for Demo (If no Client ID) -->
+      <button id="admin-login-btn" class="filter-btn" style="padding: 0.4rem 1rem;" onclick="simulateAdminLogin()" title="Accesso Riservato">
+        <i class="fas fa-lock"></i>
+      </button>
+      
+      <!-- Real Google Sign-In Button (Will render if config.GOOGLE_CLIENT_ID is set) -->
+      <div id="g_id_onload" data-client_id="" data-callback="handleCredentialResponse" data-auto_prompt="false"></div>
+      <div class="g_id_signin" data-type="standard" data-size="medium" data-theme="filled_black" data-text="sign_in_with" data-shape="rectangular" data-logo_alignment="left" style="display:none;"></div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up">
+      <h1 class="text-gold">Visevar Cup <span class="text-primary">2026</span></h1>
+      <p class="hero-subtitle">Il torneo di calcio definitivo</p>
+      
+      <div class="countdown">
+        <div class="cd-box"><span id="cd-days" class="cd-num">00</span><span class="cd-label">Giorni</span></div>
+        <div class="cd-box"><span id="cd-hours" class="cd-num">00</span><span class="cd-label">Ore</span></div>
+        <div class="cd-box"><span id="cd-mins" class="cd-num">00</span><span class="cd-label">Min</span></div>
+        <div class="cd-box"><span id="cd-secs" class="cd-num">00</span><span class="cd-label">Sec</span></div>
+        <div class="cd-box"><span id="cd-ms" class="cd-num" style="color:var(--text-muted); font-size:1.5rem">000</span><span class="cd-label">Ms</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors Strip -->
+  <section id="sponsors" style="background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--card-border);">
+    <div class="container" style="padding: 0;">
+      <div id="sponsor-track" class="sponsor-track">
+        <!-- JS will populate -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Match Center -->
+  <section id="matches" class="container">
+    <h2 class="section-title text-gold">Match <span class="text-primary">Center</span></h2>
+    
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Tutte le Partite</button>
+      <button class="filter-btn" data-filter="live"><i class="fas fa-circle text-danger" style="font-size:0.5rem; vertical-align:middle;"></i> In Corso</button>
+      <button class="filter-btn" data-filter="today">Oggi</button>
+    </div>
+
+    <div id="matches-grid" class="matches-grid">
+      <!-- JS will populate -->
+    </div>
+  </section>
+
+  <!-- Classifica (Standings) -->
+  <section id="standings" class="container">
+    <h2 class="section-title text-gold">Classifica <span class="text-primary">Ufficiale</span></h2>
+    
+    <div class="standings-container glass" data-aos="fade-up">
+      <div class="table-responsive">
+        <table id="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th style="text-align: left;">Squadra</th>
+              <th title="Giocate">G</th>
+              <th title="Vinte">V</th>
+              <th title="Pareggiate">N</th>
+              <th title="Perse">P</th>
+              <th title="Gol Fatti">GF</th>
+              <th title="Gol Subiti">GS</th>
+              <th title="Differenza Reti">DR</th>
+              <th>PT</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body">
+            <!-- JS will populate -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p class="text-muted">© 2026 Visevar Cup. Tutti i diritti riservati.</p>
+    <p style="font-size: 0.8rem; margin-top: 10px; color: #555;">Serverless Engine by Apps Script & Github Pages</p>
+  </footer>
+
+  <!-- Admin Edit Modal -->
+  <div id="edit-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-match-title">Edit Match</h3>
+        <button id="close-modal" class="close-modal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="edit-match-form">
+        <div class="form-group">
+          <label>Risultato</label>
+          <div class="score-inputs">
+            <input type="number" id="edit-score-a" min="0" placeholder="0">
+            <span>-</span>
+            <input type="number" id="edit-score-b" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Stato Partita</label>
+          <select id="edit-status" class="form-control">
+            <option value="Programmata">Programmata</option>
+            <option value="Live">Live</option>
+            <option value="Finita">Finita</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-save">Salva Modifiche</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    // Initialize Animations
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100
+    });
+    
+    // Inject Client ID from config to Google button if available
+    if(CONFIG.GOOGLE_CLIENT_ID) {
+      document.getElementById('g_id_onload').setAttribute('data-client_id', CONFIG.GOOGLE_CLIENT_ID);
+      document.querySelector('.g_id_signin').style.display = 'block';
+      document.getElementById('admin-login-btn').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
