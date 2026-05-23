@@ -133,19 +133,14 @@ function renderMatchCenter(filter = 'all') {
   
   // Filter logic
   if (filter !== 'all') {
-    if (filter === 'live') {
-      matches = matches.filter(m => m.Stato === 'Live');
-    } else if (filter === 'today') {
-      // Mock today logic - assuming first date in dataset for demo
-      const today = matches.length > 0 ? matches[0].Data : '';
-      matches = matches.filter(m => m.Data === today);
+    if (filter === 'programmata') {
+      matches = matches.filter(m => m.Stato === 'Programmata');
+    } else if (filter === 'finita') {
+      matches = matches.filter(m => m.Stato === 'Finita');
     }
   }
 
   matches.forEach(match => {
-    const isLive = match.Stato === 'Live';
-    const statusClass = isLive ? 'live' : '';
-    
     // Admin Edit Button Html (hidden via CSS if not admin)
     const editBtnHtml = `
       <button class="edit-match-btn admin-only" onclick="window.openEditModal(${match.ID})" title="Modifica Partita">
@@ -158,7 +153,7 @@ function renderMatchCenter(filter = 'all') {
         ${editBtnHtml}
         <div class="match-header">
           <span><i class="far fa-calendar"></i> ${match.Data} - ${match.Ora}</span>
-          <span class="match-status ${statusClass}">${match.Stato}</span>
+          <span class="match-status">${match.Stato}</span>
         </div>
         <div class="match-teams">
           <div class="team">
@@ -166,9 +161,9 @@ function renderMatchCenter(filter = 'all') {
             <div class="team-name">${match.Team_A}</div>
           </div>
           <div class="match-score">
-            <span class="${isLive ? 'text-danger' : ''}">${match.Score_A !== '' ? match.Score_A : '-'}</span>
+            <span>${match.Score_A !== '' ? match.Score_A : '-'}</span>
             <span class="score-divider">:</span>
-            <span class="${isLive ? 'text-danger' : ''}">${match.Score_B !== '' ? match.Score_B : '-'}</span>
+            <span>${match.Score_B !== '' ? match.Score_B : '-'}</span>
           </div>
           <div class="team">
             <div class="team-logo">${match.Team_B.charAt(0)}</div>

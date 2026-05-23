@@ -64,9 +64,12 @@
     </div>
   </section>
 
-  <!-- Sponsors Strip -->
-  <section id="sponsors" style="background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--card-border);">
+  <section id="sponsors" style="background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--card-border); position: relative;">
     <div class="container" style="padding: 0;">
+      <!-- Bottone aggiungi sponsor (solo admin) -->
+      <button class="add-btn admin-only" onclick="window.openAddSponsorModal()" style="display:none; position:absolute; top:10px; right:10px; z-index:10;" title="Aggiungi Sponsor">
+        <i class="fas fa-plus"></i> Sponsor
+      </button>
       <div id="sponsor-track" class="sponsor-track">
         <!-- JS will populate -->
       </div>
@@ -74,13 +77,20 @@
   </section>
 
   <!-- Match Center -->
-  <section id="matches" class="container">
+  <section id="matches" class="container" style="position: relative;">
     <h2 class="section-title text-gold">Match <span class="text-primary">Center</span></h2>
     
+    <!-- Bottone aggiungi partita (solo admin) -->
+    <div style="text-align: center; margin-bottom: 1rem;">
+      <button class="add-btn admin-only" onclick="window.openAddMatchModal()" style="display:none;" title="Crea Nuova Partita">
+        <i class="fas fa-plus"></i> Nuova Partita
+      </button>
+    </div>
+
     <div class="filters">
       <button class="filter-btn active" data-filter="all">Tutte le Partite</button>
-      <button class="filter-btn" data-filter="live"><i class="fas fa-circle text-danger" style="font-size:0.5rem; vertical-align:middle;"></i> In Corso</button>
-      <button class="filter-btn" data-filter="today">Oggi</button>
+      <button class="filter-btn" data-filter="programmata">Programmate</button>
+      <button class="filter-btn" data-filter="finita">Finite</button>
     </div>
 
     <div id="matches-grid" class="matches-grid">
@@ -148,11 +158,70 @@
           <label>Stato Partita</label>
           <select id="edit-status" class="form-control">
             <option value="Programmata">Programmata</option>
-            <option value="Live">Live</option>
             <option value="Finita">Finita</option>
           </select>
         </div>
         <button type="submit" class="btn-save">Salva Modifiche</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Match Modal -->
+  <div id="add-match-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Nuova Partita</h3>
+        <button onclick="window.closeAddMatchModal()" class="close-modal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="add-match-form">
+        <div style="display:flex; gap:10px;">
+          <div class="form-group" style="flex:1;">
+            <label>Data (GG/MM/AAAA)</label>
+            <input type="text" id="add-match-date" class="form-control" required placeholder="Es. 22/06/2026">
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>Ora (HH:MM)</label>
+            <input type="text" id="add-match-time" class="form-control" required placeholder="Es. 10:00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Squadra A (Nome)</label>
+          <input type="text" id="add-match-teamA" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Squadra B (Nome)</label>
+          <input type="text" id="add-match-teamB" class="form-control" required>
+        </div>
+        <button type="submit" class="btn-save">Crea Partita</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Sponsor Modal -->
+  <div id="add-sponsor-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Nuovo Sponsor</h3>
+        <button onclick="window.closeAddSponsorModal()" class="close-modal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="add-sponsor-form">
+        <div class="form-group">
+          <label>Nome Sponsor</label>
+          <input type="text" id="add-sponsor-name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Logo Sponsor (URL)</label>
+          <input type="url" id="add-sponsor-logo" class="form-control" required placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>Livello</label>
+          <select id="add-sponsor-level" class="form-control">
+            <option value="Gold">Gold</option>
+            <option value="Silver">Silver</option>
+            <option value="Bronze">Bronze</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-save">Aggiungi Sponsor</button>
       </form>
     </div>
   </div>
