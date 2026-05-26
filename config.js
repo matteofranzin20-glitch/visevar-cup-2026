@@ -12,13 +12,17 @@ const CONFIG = {
   ADMIN_EMAILS: [
     'matteofranzin2.0@gmail.com',
   ],
-  ADMIN_PASSWORD: 'Matteo2009',
+  // NOTE: Never store admin passwords or secrets in client-side files.
+  // Admin authentication must be handled via Firebase Auth + custom claims.
 
   // ── TORNEO ───────────────────────────────────────────────
   TOURNAMENT_NAME: 'Visevar Cup',
   TOURNAMENT_EDITION: '2026',
   // Data e ora di inizio torneo (kick-off ufficiale)
   TOURNAMENT_START: new Date('2026-06-22T10:00:00'),
+
+  // ── REAL-TIME / REFRESH ───────────────────────────────
+  REALTIME_POLLING_INTERVAL: 5000,
 
   // ── DATI MOCK (usati finché GAS non è configurato) ───────
   // Imposta false dopo aver incollato il GAS_ENDPOINT reale
