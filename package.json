@@ -1,5 +1,15 @@
 {
+  "name": "visevar-cup-2026",
+  "private": true,
   "dependencies": {
     "firebase-admin": "^13.10.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.0.0"
+  },
+  "scripts": {
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:rules": "firebase deploy --only firestore:rules"
   }
 }
