@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Firebase admin service account key (never commit — see README-FIREBASE.md)
+serviceAccountKey.json
+
+# Logs
+*.log
+npm-debug.log*
